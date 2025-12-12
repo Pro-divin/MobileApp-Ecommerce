@@ -40,7 +40,8 @@ class ProductModel {
       this.productAttributes,
       this.categoryId});
 
-  static ProductModel empty() => ProductModel(id: '', title: '', stock: 0, price: 0, thumbnail: '', productType: '');
+  static ProductModel empty() => ProductModel(
+      id: '', title: '', stock: 0, price: 0, thumbnail: '', productType: '');
 
   Map<String, dynamic> toJson() {
     return {
@@ -56,13 +57,20 @@ class ProductModel {
       'Brand': brand!.toJson(),
       'Description': description,
       'ProductType': productType,
-      'ProductAttributes': productAttributes != null ? productAttributes!.map((e) => e.toJson()).toList() : [],
-      'ProductVariations': productVariations != null ? productVariations!.map((e) => e.toJson()).toList() : []
+      'ProductAttributes': productAttributes != null
+          ? productAttributes!.map((e) => e.toJson()).toList()
+          : [],
+      'ProductVariations': productVariations != null
+          ? productVariations!.map((e) => e.toJson()).toList()
+          : []
     };
   }
 
-  factory ProductModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
-    if (document.data()!.isEmpty && document.data() == null) return ProductModel.empty();
+  factory ProductModel.fromSnapshot(
+      DocumentSnapshot<Map<String, dynamic>> document) {
+    if (document.data()!.isEmpty && document.data() == null) {
+      return ProductModel.empty();
+    }
 
     final data = document.data()!;
     return ProductModel(
@@ -79,12 +87,17 @@ class ProductModel {
         description: data['Description'] ?? '',
         categoryId: data['CategoryId'] ?? '',
         images: data['Images'] != null ? List<String>.from(data['Images']) : [],
-        productAttributes: (data['ProductAttributes'] as List<dynamic>).map((e) => ProductAttributeModel.fromJson(e)).toList(),
-        productVariations: (data['ProductVariations'] as List<dynamic>).map((e) => ProductVariationModel.fromJson(e)).toList());
+        productAttributes: (data['ProductAttributes'] as List<dynamic>)
+            .map((e) => ProductAttributeModel.fromJson(e))
+            .toList(),
+        productVariations: (data['ProductVariations'] as List<dynamic>)
+            .map((e) => ProductVariationModel.fromJson(e))
+            .toList());
   }
 
   // Map json-oriented document snapshot from firebase to model
-  factory ProductModel.fromQuerySnapshot(QueryDocumentSnapshot<Object?> document) {
+  factory ProductModel.fromQuerySnapshot(
+      QueryDocumentSnapshot<Object?> document) {
     final data = document.data()! as Map<String, dynamic>;
     return ProductModel(
         id: document.id,
@@ -100,7 +113,11 @@ class ProductModel {
         description: data['Description'] ?? '',
         categoryId: data['CategoryId'] ?? '',
         images: data['Images'] != null ? List<String>.from(data['Images']) : [],
-        productAttributes: (data['ProductAttributes'] as List<dynamic>).map((e) => ProductAttributeModel.fromJson(e)).toList(),
-        productVariations: (data['ProductVariations'] as List<dynamic>).map((e) => ProductVariationModel.fromJson(e)).toList());
+        productAttributes: (data['ProductAttributes'] as List<dynamic>)
+            .map((e) => ProductAttributeModel.fromJson(e))
+            .toList(),
+        productVariations: (data['ProductVariations'] as List<dynamic>)
+            .map((e) => ProductVariationModel.fromJson(e))
+            .toList());
   }
 }

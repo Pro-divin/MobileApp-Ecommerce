@@ -35,11 +35,13 @@ class HkCartCounterIcon extends StatelessWidget {
             ),
             child: Center(
                 child: Obx(
-                  () => Text(
-                                controller.noOfCartItem.value.toString(),
-                                style: Theme.of(context).textTheme.labelLarge!.apply(color: textColor ?? (dark ? HkColors.dark : HkColors.light), fontSizeFactor: 0.8),
-                              ),
-                )),
+              () => Text(
+                controller.noOfCartItem.value.toString(),
+                style: Theme.of(context).textTheme.labelLarge!.apply(
+                    color: textColor ?? (dark ? HkColors.dark : HkColors.light),
+                    fontSizeFactor: 0.8),
+              ),
+            )),
           ),
         )
       ],

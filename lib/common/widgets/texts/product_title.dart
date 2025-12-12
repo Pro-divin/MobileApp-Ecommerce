@@ -1,17 +1,12 @@
-
-
-
 import 'package:flutter/material.dart';
 
-
 class HkProductTitleText extends StatelessWidget {
-  const HkProductTitleText({
-    super.key,
-    required this.title,
-    this.smallSize = false,
-    this.textAlign = TextAlign.left,
-    this.maxLines = 2
-  });
+  const HkProductTitleText(
+      {super.key,
+      required this.title,
+      this.smallSize = false,
+      this.textAlign = TextAlign.left,
+      this.maxLines = 2});
 
   final String title;
   final bool smallSize;
@@ -21,7 +16,9 @@ class HkProductTitleText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style:  smallSize ? Theme.of(context).textTheme.labelLarge : Theme.of(context).textTheme.titleSmall,
+      style: smallSize
+          ? Theme.of(context).textTheme.labelLarge
+          : Theme.of(context).textTheme.titleSmall,
       overflow: TextOverflow.ellipsis,
       maxLines: maxLines,
       textAlign: textAlign,

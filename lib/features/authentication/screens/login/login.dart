@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shopping_store/features/authentication/screens/login/widgets/login_form.dart';
@@ -14,29 +13,29 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: HkSpacingStyle.paddingWithAppBarHeight,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// Logo , Title And Subtitle
-              const HkLoginHeader(),
+    return Scaffold(
+        body: SingleChildScrollView(
+            child: Padding(
+                padding: HkSpacingStyle.paddingWithAppBarHeight,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    /// Logo , Title And Subtitle
+                    const HkLoginHeader(),
 
-              /// Form
-              const HkLoginForm(),
+                    /// Form
+                    const HkLoginForm(),
 
-              /// Divider
-              HkFormDivider(dividerText: HkTexts.orSignInWith.capitalize!),
-              const SizedBox(height: HkSizes.spaceBtwSections,),
+                    /// Divider
+                    HkFormDivider(
+                        dividerText: HkTexts.orSignInWith.capitalize!),
+                    const SizedBox(
+                      height: HkSizes.spaceBtwSections,
+                    ),
 
-              /// Footer
-              const HkSocialButtons()
-            ],
-          )
-        )
-      )
-    );
+                    /// Footer
+                    const HkSocialButtons()
+                  ],
+                ))));
   }
 }

@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:shopping_store/common/widgets/images/circular_image.dart';
 
@@ -8,15 +6,14 @@ import '../../../utils/constants/sizes.dart';
 import '../../../utils/helpers/helper_functions.dart';
 
 class HkVerticalImageText extends StatelessWidget {
-  const HkVerticalImageText({
-    super.key,
-    required this.image,
-    required this.title,
-    this.textColor = HkColors.white,
-    this.backgroundColor,
-    this.onTap,
-    this.isNetworkImage = true
-  });
+  const HkVerticalImageText(
+      {super.key,
+      required this.image,
+      required this.title,
+      this.textColor = HkColors.white,
+      this.backgroundColor,
+      this.onTap,
+      this.isNetworkImage = true});
 
   final String image, title;
   final Color textColor;
@@ -35,14 +32,16 @@ class HkVerticalImageText extends StatelessWidget {
           children: [
             /// Circular Icon
             HkCircularImage(
-                image: image,
+              image: image,
               fit: BoxFit.fitWidth,
               padding: HkSizes.sm * 1.4,
               isNetworkImage: isNetworkImage,
               backgroundColor: backgroundColor,
               overlayColor: dark ? HkColors.light : HkColors.dark,
             ),
-            const SizedBox(height: HkSizes.spaceBtwItems/2,),
+            const SizedBox(
+              height: HkSizes.spaceBtwItems / 2,
+            ),
 
             /// Text
             Expanded(
@@ -50,7 +49,10 @@ class HkVerticalImageText extends StatelessWidget {
                 width: 55,
                 child: Text(
                   title,
-                  style: Theme.of(context).textTheme.labelMedium!.apply(color: textColor),
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelMedium!
+                      .apply(color: textColor),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,

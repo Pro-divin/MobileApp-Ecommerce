@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -18,7 +15,6 @@ class OnBoardingNextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final dark = HkHelperFunctions.isDarkMode(context);
     final controller = Get.put(OnBoardingController());
 
@@ -28,12 +24,9 @@ class OnBoardingNextButton extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () => controller.nextPage(),
           style: ElevatedButton.styleFrom(
-            shape: const CircleBorder(),
-            backgroundColor: dark ? HkColors.primary : HkColors.black
-          ),
+              shape: const CircleBorder(),
+              backgroundColor: dark ? HkColors.primary : HkColors.black),
           child: const Icon(Iconsax.arrow_right_3),
-        )
-
-    );
+        ));
   }
 }

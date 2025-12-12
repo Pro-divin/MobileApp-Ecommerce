@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shopping_store/common/widgets/layouts/grid_layout.dart';
@@ -13,7 +12,6 @@ import '../../../../common/widgets/custom_shapes/containers/primary_header_conta
 import '../../../../common/widgets/custom_shapes/containers/search_container.dart';
 import '../../../../common/widgets/texts/section_heading.dart';
 import '../../../../utils/constants/colors.dart';
-import '../../../../utils/constants/image_strings.dart';
 import '../../../../utils/constants/sizes.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -82,10 +80,10 @@ class HomeScreen extends StatelessWidget {
                       title: 'Popular Products',
                       showActionButton: true,
                       onPressed: () => Get.to(() => AllProducts(
-                        title: 'Popular Products',
-                        //query: FirebaseFirestore.instance.collection("Products").where("IsFeatured",isEqualTo: true).limit(6),
-                        futureMethod: controller.fetchAllFeaturedProducts(),
-                      )),
+                            title: 'Popular Products',
+                            //query: FirebaseFirestore.instance.collection("Products").where("IsFeatured",isEqualTo: true).limit(6),
+                            futureMethod: controller.fetchAllFeaturedProducts(),
+                          )),
                     ),
                     const SizedBox(
                       height: HkSizes.spaceBtwItems,
@@ -93,7 +91,9 @@ class HomeScreen extends StatelessWidget {
 
                     /// Popular Products
                     Obx(() {
-                      if (controller.isLoading.value) return const HkVerticalProductShimmer();
+                      if (controller.isLoading.value) {
+                        return const HkVerticalProductShimmer();
+                      }
 
                       if (controller.featuredProducts.isEmpty) {
                         return Center(
@@ -105,7 +105,8 @@ class HomeScreen extends StatelessWidget {
                       } else {
                         return HkGridLayout(
                           itemCount: controller.featuredProducts.length,
-                          itemBuilder: (context, index) => HkProductCardVertical(
+                          itemBuilder: (context, index) =>
+                              HkProductCardVertical(
                             product: controller.featuredProducts[index],
                           ),
                         );

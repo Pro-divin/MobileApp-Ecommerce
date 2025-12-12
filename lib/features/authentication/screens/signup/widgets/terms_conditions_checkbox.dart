@@ -24,21 +24,26 @@ class HkTermsAndConditionCheckbox extends StatelessWidget {
             height: 24,
             child: Obx(() => Checkbox(
                   value: controller.privacyPolicy.value,
-                  onChanged: (value) => controller.privacyPolicy.value = !controller.privacyPolicy.value,
+                  onChanged: (value) => controller.privacyPolicy.value =
+                      !controller.privacyPolicy.value,
                 ))),
         const SizedBox(
           width: HkSizes.spaceBtwItems,
         ),
         Expanded(
           child: Text.rich(TextSpan(children: [
-            TextSpan(text: '${HkTexts.iAgreeTo} ', style: Theme.of(context).textTheme.bodySmall),
+            TextSpan(
+                text: '${HkTexts.iAgreeTo} ',
+                style: Theme.of(context).textTheme.bodySmall),
             TextSpan(
                 text: HkTexts.privacyPolicy,
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                     color: dark ? HkColors.white : HkColors.primary,
                     decoration: TextDecoration.underline,
                     decorationColor: dark ? HkColors.white : HkColors.primary)),
-            TextSpan(text: ' ${HkTexts.and} ', style: Theme.of(context).textTheme.bodySmall),
+            TextSpan(
+                text: ' ${HkTexts.and} ',
+                style: Theme.of(context).textTheme.bodySmall),
             TextSpan(
                 text: HkTexts.termsOfUse,
                 style: Theme.of(context).textTheme.bodyMedium!.apply(

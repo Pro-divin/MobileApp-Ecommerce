@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:shopping_store/common/widgets/success_screen/success_screen.dart';
@@ -17,7 +14,7 @@ import '../../../../navigation_menu.dart';
 import '../../../../utils/constants/image_strings.dart';
 import '../../models/order_model.dart';
 
-class OrderController extends GetxController{
+class OrderController extends GetxController {
   static OrderController get instance => Get.find();
 
   /// Variables
@@ -27,24 +24,25 @@ class OrderController extends GetxController{
   final orderRepository = Get.put(OrderRepository());
 
   /// Fetch user's order history
-  Future<List<OrderModel>> fetchUserOrders() async{
-    try{
-
+  Future<List<OrderModel>> fetchUserOrders() async {
+    try {
       final userOrders = await orderRepository.fetchUserOrders();
 
       return userOrders;
-    }catch(e){
+    } catch (e) {
       print(e);
-      HkHelperFunctions.warningSnackBar(title: 'Oh Snap!', message: e.toString());
+      HkHelperFunctions.warningSnackBar(
+          title: 'Oh Snap!', message: e.toString());
       return [];
     }
   }
 
   /// Add methods for order processing
-  void processOrder(double totalAmount) async{
+  void processOrder(double totalAmount) async {
     try {
       // Start Loader
-      HkFullScreenLoader.openLoadingDialog('Processing your order...', HkImages.pencilAnimation);
+      HkFullScreenLoader.openLoadingDialog(
+          'Processing your order...', HkImages.pencilAnimation);
 
       // Get user authentication id
       final userId = AuthenticationRepository.instance.authUser!.uid;
@@ -52,7 +50,7 @@ class OrderController extends GetxController{
 
       // Add Details
       final order = OrderModel(
-        // Generate the unique id for the order
+          // Generate the unique id for the order
           id: UniqueKey().toString(),
           userId: userId,
           status: OrderStatus.pending,
@@ -62,8 +60,7 @@ class OrderController extends GetxController{
           address: addressController.selectedAddress.value,
           // Set date as needed
           deliveryDate: DateTime.now(),
-          items: cartController.cartItems.toList()
-      );
+          items: cartController.cartItems.toList());
 
       // Save the order to Firestore
       await orderRepository.saveOrder(order, userId);
@@ -72,15 +69,14 @@ class OrderController extends GetxController{
       cartController.clearCart();
 
       // Show Success Screen
-      Get.off(() =>
-          SuccessScreen(
+      Get.off(() => SuccessScreen(
             image: HkImages.successfulPaymentIcon,
             title: 'Payment Success!',
             subtitle: 'Your item will be shipped soon!',
-            onPress: () => Get.offAll(() => const NavigationMenu()),));
-    }catch(e){
+            onPress: () => Get.offAll(() => const NavigationMenu()),
+          ));
+    } catch (e) {
       HkHelperFunctions.errorSnackBar(title: 'Oh Snap!', message: e.toString());
     }
   }
-
 }

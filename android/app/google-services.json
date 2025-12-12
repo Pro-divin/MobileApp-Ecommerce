@@ -1,45 +1,45 @@
 {
   "project_info": {
-    "project_number": "442683461355",
-    "project_id": "ecommerceapp-f7cca",
-    "storage_bucket": "ecommerceapp-f7cca.appspot.com"
+    "project_number": "252654839323",
+    "project_id": "shoppingapp-36d5d",
+    "storage_bucket": "shoppingapp-36d5d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:442683461355:android:fc56bf25d9fc5c0a90b8ae",
+        "mobilesdk_app_id": "1:252654839323:android:8dd5789f87f989e34d3abe",
         "android_client_info": {
           "package_name": "com.hktech.hk.shopping_store"
         }
       },
       "oauth_client": [
         {
-          "client_id": "442683461355-c3quje1v70j2j4phjfsiaj0jj0od2p6v.apps.googleusercontent.com",
+          "client_id": "252654839323-hli57bb0bhcoh2at6ugaftcrst8idun8.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.hktech.hk.shopping_store",
-            "certificate_hash": "de0694f1895028442af6fb05c5e772de7a65b41c"
+            "certificate_hash": "78a2c9f46827d41c3a6b97f110814eaab14a6e4e"
           }
         },
         {
-          "client_id": "442683461355-jfj9nu6tbfp3354kfthlbg2qghpk2ksh.apps.googleusercontent.com",
+          "client_id": "252654839323-98ruk3nj76bku7iamr7agbefvg1h7vfk.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAXXGFCo9TzS0qMlV5fu2ynV6w54GOBTls"
+          "current_key": "AIzaSyClwrMwE0wUcZl9gqgJn-A7Ra1a_4NYar0"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "442683461355-5gob7m4a7tnj22094f7pmb55jhthi854.apps.googleusercontent.com",
+              "client_id": "252654839323-98ruk3nj76bku7iamr7agbefvg1h7vfk.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "442683461355-5hb3v3n5g5hj2me7n58j8322ptc1l3se.apps.googleusercontent.com",
+              "client_id": "252654839323-09tq4vpc9sc0i76ktqtndc2kf9ro9kpr.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
                 "bundle_id": "com.hktech.hk.shoppingStore"

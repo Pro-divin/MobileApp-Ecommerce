@@ -18,7 +18,11 @@ class ProductRepository extends GetxController {
   /// Get Limited Featured Products
   Future<List<ProductModel>> getFeaturedProducts() async {
     try {
-      final snapshot = await _db.collection('Products').where('IsFeatured', isEqualTo: true).limit(4).get();
+      final snapshot = await _db
+          .collection('Products')
+          .where('IsFeatured', isEqualTo: true)
+          .limit(4)
+          .get();
       return snapshot.docs.map((e) => ProductModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {
       throw HkFirebaseException(e.code).message;
@@ -34,7 +38,10 @@ class ProductRepository extends GetxController {
   /// Get All Featured Products
   Future<List<ProductModel>> getAllFeaturedProducts() async {
     try {
-      final snapshot = await _db.collection('Products').where('IsFeatured', isEqualTo: true).get();
+      final snapshot = await _db
+          .collection('Products')
+          .where('IsFeatured', isEqualTo: true)
+          .get();
       return snapshot.docs.map((e) => ProductModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {
       throw HkFirebaseException(e.code).message;
@@ -51,7 +58,9 @@ class ProductRepository extends GetxController {
   Future<List<ProductModel>> fetchProductsByQuery(Query query) async {
     try {
       final querySnapshot = await query.get();
-      final List<ProductModel> productList = querySnapshot.docs.map((doc) => ProductModel.fromQuerySnapshot(doc)).toList();
+      final List<ProductModel> productList = querySnapshot.docs
+          .map((doc) => ProductModel.fromQuerySnapshot(doc))
+          .toList();
       return productList;
     } on FirebaseException catch (e) {
       throw HkFirebaseException(e.code).message;
@@ -65,13 +74,23 @@ class ProductRepository extends GetxController {
   }
 
   /// Get Products For Brand Products
-  Future<List<ProductModel>> getProductsForBrand({required String brandId, int limit = -1}) async {
+  Future<List<ProductModel>> getProductsForBrand(
+      {required String brandId, int limit = -1}) async {
     try {
       final querySnapshot = limit == -1
-          ? await _db.collection("Products").where("Brand.Id", isEqualTo: brandId).get()
-          : await _db.collection("Products").where("Brand.Id", isEqualTo: brandId).limit(limit).get();
+          ? await _db
+              .collection("Products")
+              .where("Brand.Id", isEqualTo: brandId)
+              .get()
+          : await _db
+              .collection("Products")
+              .where("Brand.Id", isEqualTo: brandId)
+              .limit(limit)
+              .get();
 
-      final products = querySnapshot.docs.map((product) => ProductModel.fromSnapshot(product)).toList();
+      final products = querySnapshot.docs
+          .map((product) => ProductModel.fromSnapshot(product))
+          .toList();
 
       return products;
     } on FirebaseException catch (e) {
@@ -86,20 +105,34 @@ class ProductRepository extends GetxController {
   }
 
   /// Get Product based on Category
-  Future<List<ProductModel>> getProductsForCategory({required String categoryId, int limit = 4}) async {
+  Future<List<ProductModel>> getProductsForCategory(
+      {required String categoryId, int limit = 4}) async {
     try {
       QuerySnapshot productCategoryQuery = limit == -1
-          ? await _db.collection("ProductCategory").where("CategoryId", isEqualTo: categoryId).get()
-          : await _db.collection("ProductCategory").where("CategoryId", isEqualTo: categoryId).limit(limit).get();
+          ? await _db
+              .collection("ProductCategory")
+              .where("CategoryId", isEqualTo: categoryId)
+              .get()
+          : await _db
+              .collection("ProductCategory")
+              .where("CategoryId", isEqualTo: categoryId)
+              .limit(limit)
+              .get();
 
-      List<String> productIds = productCategoryQuery.docs.map((doc) => doc['ProductId'] as String).toList();
+      List<String> productIds = productCategoryQuery.docs
+          .map((doc) => doc['ProductId'] as String)
+          .toList();
 
-      final productsQuery = await _db.collection("Products").where(FieldPath.documentId,whereIn: productIds).get();
+      final productsQuery = await _db
+          .collection("Products")
+          .where(FieldPath.documentId, whereIn: productIds)
+          .get();
 
-      List<ProductModel> products = productsQuery.docs.map((doc) => ProductModel.fromSnapshot(doc)).toList();
+      List<ProductModel> products = productsQuery.docs
+          .map((doc) => ProductModel.fromSnapshot(doc))
+          .toList();
 
       return products;
-
     } on FirebaseException catch (e) {
       throw HkFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -112,12 +145,18 @@ class ProductRepository extends GetxController {
   }
 
   /// Get products using query
-  Future<List<ProductModel>> getFavouriteProducts(List<String> productIds) async {
+  Future<List<ProductModel>> getFavouriteProducts(
+      List<String> productIds) async {
     try {
-      
-      final snapshot = await _db.collection("Products").where(FieldPath.documentId, whereIn: productIds).get();
-      return snapshot.docs.map((e) => ProductModel.fromSnapshot(e),).toList();
-
+      final snapshot = await _db
+          .collection("Products")
+          .where(FieldPath.documentId, whereIn: productIds)
+          .get();
+      return snapshot.docs
+          .map(
+            (e) => ProductModel.fromSnapshot(e),
+          )
+          .toList();
     } on FirebaseException catch (e) {
       throw HkFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -137,10 +176,12 @@ class ProductRepository extends GetxController {
       // long through each product
       for (var product in products) {
         // Get image data  link from locale assets
-        final thumbnail = await storage.getImageDataFromAssets(product.thumbnail);
+        final thumbnail =
+            await storage.getImageDataFromAssets(product.thumbnail);
 
         // upload image and get url
-        final url = await storage.uploadImageData('Products/Images', thumbnail, product.thumbnail.toString());
+        final url = await storage.uploadImageData(
+            'Products/Images', thumbnail, product.thumbnail.toString());
 
         // Assign url to product.thumbnail attribute
         product.thumbnail = url;
@@ -153,7 +194,8 @@ class ProductRepository extends GetxController {
             final assetImage = await storage.getImageDataFromAssets(image);
 
             // Upload image and get its url
-            final url = await storage.uploadImageData('Products/Images', assetImage, image);
+            final url = await storage.uploadImageData(
+                'Products/Images', assetImage, image);
 
             // Assign Url to attribute
             imagesUrl.add(url);
@@ -168,10 +210,12 @@ class ProductRepository extends GetxController {
         if (product.productType == ProductType.variable.toString()) {
           for (var variation in product.productVariations!) {
             // get image data link from asset
-            final assetImage = await storage.getImageDataFromAssets(variation.image);
+            final assetImage =
+                await storage.getImageDataFromAssets(variation.image);
 
             // upload  image and get url
-            final url = await storage.uploadImageData('Products/Images', assetImage, variation.image);
+            final url = await storage.uploadImageData(
+                'Products/Images', assetImage, variation.image);
 
             // Assign url to variation.image
             variation.image = url;

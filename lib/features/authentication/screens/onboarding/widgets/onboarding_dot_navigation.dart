@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shopping_store/features/authentication/controllers/onboarding/onboarding_controller.dart';
@@ -17,7 +15,6 @@ class OnBoardingDotNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final dark = HkHelperFunctions.isDarkMode(context);
     final controller = Get.put(OnBoardingController());
 

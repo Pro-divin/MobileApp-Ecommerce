@@ -7,19 +7,17 @@ class HkLocalStorage {
   static HkLocalStorage? _instance;
 
   HkLocalStorage._internal();
-  
+
   factory HkLocalStorage.instance() {
     _instance ??= HkLocalStorage._internal();
     return _instance!;
   }
 
-  static Future<void> init(String bucketName) async{
+  static Future<void> init(String bucketName) async {
     await GetStorage.init(bucketName);
     _instance = HkLocalStorage._internal();
     _instance!._storage = GetStorage(bucketName);
   }
-
-
 
   // Generic method to save data
   Future<void> saveData<T>(String key, T value) async {
@@ -42,7 +40,6 @@ class HkLocalStorage {
   }
 }
 
-
 /// *** *** *** *** *** Example *** *** *** *** *** ///
 
 // LocalStorage localStorage = LocalStorage();
@@ -59,4 +56,3 @@ class HkLocalStorage {
 //
 // // Clear all data
 // localStorage.clearAll();
-

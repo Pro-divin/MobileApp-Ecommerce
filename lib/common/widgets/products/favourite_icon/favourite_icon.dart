@@ -13,9 +13,11 @@ class HkFavouriteIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(FavouriteController());
     return Obx(() => HkCircularIcon(
-          icon: controller.isFavourite(productId) ?  Iconsax.heart5 : Iconsax.heart,
+          icon: controller.isFavourite(productId)
+              ? Iconsax.heart5
+              : Iconsax.heart,
           color: controller.isFavourite(productId) ? Colors.red : null,
-      onPressed: () => controller.toggleFavouriteProduct(productId),
+          onPressed: () => controller.toggleFavouriteProduct(productId),
         ));
   }
 }

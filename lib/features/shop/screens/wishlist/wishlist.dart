@@ -13,7 +13,6 @@ import 'package:shopping_store/utils/constants/image_strings.dart';
 import 'package:shopping_store/utils/helpers/cloud_helper_functions.dart';
 
 import '../../../../utils/constants/sizes.dart';
-import '../../models/product_model.dart';
 import '../home/home.dart';
 
 class FavouriteScreen extends StatelessWidget {
@@ -24,7 +23,8 @@ class FavouriteScreen extends StatelessWidget {
     final controller = FavouriteController.instance;
     return Scaffold(
       appBar: HkAppBar(
-        title: Text('WishList', style: Theme.of(context).textTheme.headlineMedium),
+        title:
+            Text('WishList', style: Theme.of(context).textTheme.headlineMedium),
         actions: [
           HkCircularIcon(
             icon: Iconsax.add,
@@ -47,7 +47,8 @@ class FavouriteScreen extends StatelessWidget {
                     animation: HkImages.pencilAnimation,
                     showAction: true,
                     actionText: "Let's add some",
-                    onActionPressed: () => Get.off(() => const NavigationMenu()),
+                    onActionPressed: () =>
+                        Get.off(() => const NavigationMenu()),
                   );
 
                   /// Loading Widget
@@ -55,7 +56,10 @@ class FavouriteScreen extends StatelessWidget {
                     itemCount: 6,
                   );
 
-                  final widget = HkCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, loader: loader, nothingFound: emptyWidget);
+                  final widget = HkCloudHelperFunctions.checkMultiRecordState(
+                      snapshot: snapshot,
+                      loader: loader,
+                      nothingFound: emptyWidget);
                   if (widget != null) return widget;
 
                   final products = snapshot.data!;

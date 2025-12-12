@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:shopping_store/common/widgets/custom_shapes/containers/circular_container.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
@@ -12,7 +10,6 @@ class HkChoiceChip extends StatelessWidget {
     required this.text,
     required this.selected,
     this.onSelected,
-
   });
 
   final String text;
@@ -29,14 +26,16 @@ class HkChoiceChip extends StatelessWidget {
         label: isColor ? const SizedBox() : Text(text),
         selected: selected,
         onSelected: onSelected,
-          labelStyle: TextStyle(color: selected ? HkColors.white : null),
+        labelStyle: TextStyle(color: selected ? HkColors.white : null),
         avatar: isColor
             ? HkCircularContainer(
-          width: 50,height: 50,
-          backgroundColor: color!,
-        ) : null,
+                width: 50,
+                height: 50,
+                backgroundColor: color!,
+              )
+            : null,
         labelPadding: isColor ? const EdgeInsets.all(0) : null,
-        padding: isColor  ? const EdgeInsets.all(0) : null,
+        padding: isColor ? const EdgeInsets.all(0) : null,
         shape: isColor ? const CircleBorder() : null,
         selectedColor: color,
       ),

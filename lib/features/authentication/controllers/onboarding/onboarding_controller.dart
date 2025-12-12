@@ -1,12 +1,10 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../screens/login/login.dart';
 
-class OnBoardingController extends GetxController{
+class OnBoardingController extends GetxController {
   static OnBoardingController get instance => Get.find();
 
   /// Variables
@@ -17,25 +15,25 @@ class OnBoardingController extends GetxController{
   void updatePageIndicator(index) => currentIndex.value = index;
 
   /// Jump to specific dot  selected page
-  void dotNavigationClick(index){
+  void dotNavigationClick(index) {
     currentIndex.value = index;
     pageController.jumpToPage(index);
   }
 
   /// Update current index and jump to the next page
-  void nextPage(){
-    if(currentIndex.value == 2){
+  void nextPage() {
+    if (currentIndex.value == 2) {
       GetStorage storage = GetStorage();
       storage.write('IsFirstTime', false);
       Get.offAll(const LoginScreen());
-    }else{
-     currentIndex.value = currentIndex.value + 1;
-     pageController.jumpToPage(currentIndex.value);
+    } else {
+      currentIndex.value = currentIndex.value + 1;
+      pageController.jumpToPage(currentIndex.value);
     }
   }
 
   /// Update current index and jump to the last page
-  void skipPage(){
+  void skipPage() {
     currentIndex.value = 2;
     pageController.jumpToPage(currentIndex.value);
   }

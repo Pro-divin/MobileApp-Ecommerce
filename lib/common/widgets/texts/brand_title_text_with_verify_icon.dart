@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:shopping_store/common/widgets/texts/brand_title.dart';
@@ -9,14 +7,14 @@ import '../../../utils/constants/colors.dart';
 import '../../../utils/constants/sizes.dart';
 
 class HkBrandTitleWithVerifyIcon extends StatelessWidget {
-  const HkBrandTitleWithVerifyIcon({super.key,
-    this.textColor,
-    this.maxLines = 1,
-    required this.title,
-    this.iconColor = HkColors.primary,
-    this.textAlign = TextAlign.center,
-    this.brandTextSize = TextSizes.small
-  });
+  const HkBrandTitleWithVerifyIcon(
+      {super.key,
+      this.textColor,
+      this.maxLines = 1,
+      required this.title,
+      this.iconColor = HkColors.primary,
+      this.textAlign = TextAlign.center,
+      this.brandTextSize = TextSizes.small});
 
   final String title;
   final int maxLines;
@@ -31,15 +29,21 @@ class HkBrandTitleWithVerifyIcon extends StatelessWidget {
       children: [
         Flexible(
           child: HkBrandTitleText(
-              title: title,
+            title: title,
             color: textColor,
             maxLines: maxLines,
-            textAlign:  textAlign,
+            textAlign: textAlign,
             brandTextSize: brandTextSize,
           ),
         ),
-        const SizedBox(width: HkSizes.xs,),
-         Icon(Iconsax.verify5, color: iconColor,size: HkSizes.iconXs,)
+        const SizedBox(
+          width: HkSizes.xs,
+        ),
+        Icon(
+          Iconsax.verify5,
+          color: iconColor,
+          size: HkSizes.iconXs,
+        )
       ],
     );
   }

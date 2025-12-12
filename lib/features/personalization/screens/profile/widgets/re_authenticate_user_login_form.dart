@@ -13,7 +13,9 @@ class ReAuthLoginForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = UserController.instance;
     return Scaffold(
-      appBar: AppBar(title: const Text('Re-Authenticate User'),),
+      appBar: AppBar(
+        title: const Text('Re-Authenticate User'),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(HkSizes.defaultSpace),
@@ -26,34 +28,46 @@ class ReAuthLoginForm extends StatelessWidget {
                 TextFormField(
                   controller: controller.verifyEmail,
                   validator: HkValidator.validateEmail,
-                  decoration: const InputDecoration(prefixIcon: Icon(Iconsax.direct_right),labelText: HkTexts.email),
+                  decoration: const InputDecoration(
+                      prefixIcon: Icon(Iconsax.direct_right),
+                      labelText: HkTexts.email),
                 ),
-                const SizedBox(height: HkSizes.spaceBtwInputFields,),
+                const SizedBox(
+                  height: HkSizes.spaceBtwInputFields,
+                ),
 
                 /// Password
                 Obx(
-                  ()=> TextFormField(
+                  () => TextFormField(
                     controller: controller.verifyPassword,
-                    validator: (value) => HkValidator.validateEmptyText('Password', value),
+                    validator: (value) =>
+                        HkValidator.validateEmptyText('Password', value),
                     obscureText: controller.hidePassword.value,
                     decoration: InputDecoration(
-                      labelText: HkTexts.password,
-                      prefixIcon: const Icon(Iconsax.password_check),
-                      suffixIcon: IconButton(
-                          onPressed: () => controller.hidePassword.value = !controller.hidePassword.value,
-                          icon: Icon(controller.hidePassword.value ? Iconsax.eye_slash : Iconsax.eye),
-                      )
-                    ),
+                        labelText: HkTexts.password,
+                        prefixIcon: const Icon(Iconsax.password_check),
+                        suffixIcon: IconButton(
+                          onPressed: () => controller.hidePassword.value =
+                              !controller.hidePassword.value,
+                          icon: Icon(controller.hidePassword.value
+                              ? Iconsax.eye_slash
+                              : Iconsax.eye),
+                        )),
                   ),
                 ),
-                const SizedBox(height: HkSizes.spaceBtwSections,),
+                const SizedBox(
+                  height: HkSizes.spaceBtwSections,
+                ),
 
                 /// Login Button
                 SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(onPressed: () => controller.reAuthenticateEmailAndPasswordUser(),
-                      child: const Text('verify'),),
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () =>
+                        controller.reAuthenticateEmailAndPasswordUser(),
+                    child: const Text('verify'),
                   ),
+                ),
               ],
             ),
           ),

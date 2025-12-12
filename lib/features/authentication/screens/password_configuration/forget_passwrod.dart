@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:shopping_store/features/authentication/controllers/forget_password/forget_password_controller.dart';
-import 'package:shopping_store/features/authentication/screens/password_configuration/reset_password.dart';
 import 'package:shopping_store/utils/constants/text_strings.dart';
 import 'package:shopping_store/utils/validators/validation.dart';
 
@@ -22,18 +21,21 @@ class ForgetPassScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               /// Heading
-              Text(HkTexts.forgetPasswordTitle, style: Theme
-                  .of(context)
-                  .textTheme
-                  .headlineMedium,),
-              const SizedBox(height: HkSizes.spaceBtwItems,),
-              Text(HkTexts.forgetPasswordSubTitle, style: Theme
-                  .of(context)
-                  .textTheme
-                  .labelMedium,),
-              const SizedBox(height: HkSizes.spaceBtwSections * 2,),
+              Text(
+                HkTexts.forgetPasswordTitle,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems,
+              ),
+              Text(
+                HkTexts.forgetPasswordSubTitle,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
+              const SizedBox(
+                height: HkSizes.spaceBtwSections * 2,
+              ),
 
               /// Text Field
               Form(
@@ -42,14 +44,22 @@ class ForgetPassScreen extends StatelessWidget {
                   controller: controller.email,
                   validator: (value) => HkValidator.validateEmail(value),
                   decoration: const InputDecoration(
-                      labelText: HkTexts.email, prefixIcon: Icon(Iconsax.direct_right)),),
+                      labelText: HkTexts.email,
+                      prefixIcon: Icon(Iconsax.direct_right)),
+                ),
               ),
-              const SizedBox(height: HkSizes.spaceBtwSections,),
+              const SizedBox(
+                height: HkSizes.spaceBtwSections,
+              ),
 
               /// Submit Button
-              SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => controller.sendPasswordResetEmail(),
-                child: const Text(HkTexts.submit),),)
-
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => controller.sendPasswordResetEmail(),
+                  child: const Text(HkTexts.submit),
+                ),
+              )
             ],
           ),
         ),

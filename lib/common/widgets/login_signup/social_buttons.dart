@@ -19,9 +19,10 @@ class HkSocialButtons extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-              border: Border.all(color: HkColors.grey,),
-              borderRadius: BorderRadius.circular(100)
-          ),
+              border: Border.all(
+                color: HkColors.grey,
+              ),
+              borderRadius: BorderRadius.circular(100)),
           child: IconButton(
             onPressed: () => controller.googleSignIn(),
             icon: const Image(
@@ -30,14 +31,15 @@ class HkSocialButtons extends StatelessWidget {
                 image: AssetImage(HkImages.google)),
           ),
         ),
-        const SizedBox(width: HkSizes.spaceBtwItems,),
+        const SizedBox(
+          width: HkSizes.spaceBtwItems,
+        ),
         Container(
           decoration: BoxDecoration(
               border: Border.all(color: HkColors.grey),
-              borderRadius: BorderRadius.circular(100)
-          ),
+              borderRadius: BorderRadius.circular(100)),
           child: IconButton(
-            onPressed: (){},
+            onPressed: () {},
             icon: const Image(
                 width: HkSizes.iconMd,
                 height: HkSizes.iconMd,

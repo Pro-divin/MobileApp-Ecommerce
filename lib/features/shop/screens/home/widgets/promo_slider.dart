@@ -2,7 +2,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shopping_store/common/widgets/shimmer/shimmer_effect.dart';
-import 'package:shopping_store/features/shop/controllers/home_controller.dart';
 
 import '../../../../../common/widgets/custom_shapes/containers/circular_container.dart';
 import '../../../../../common/widgets/images/rounded_image.dart';
@@ -20,7 +19,9 @@ class HkPromoSlider extends StatelessWidget {
     final controller = Get.put(BannerController());
 
     return Obx(() {
-      if (controller.isLoading.value) return const HkShimmerEffect(width: double.infinity, height: 190);
+      if (controller.isLoading.value) {
+        return const HkShimmerEffect(width: double.infinity, height: 190);
+      }
 
       if (controller.banners.isEmpty) {
         return const Center(
@@ -34,12 +35,13 @@ class HkPromoSlider extends StatelessWidget {
                     .map((banner) => HkRoundedImage(
                           imageUrl: banner.imageUrl,
                           isNetworkImage: true,
-                  onPressed: () => Get.toNamed(banner.targetScreen),
+                          onPressed: () => Get.toNamed(banner.targetScreen),
                         ))
                     .toList(),
                 options: CarouselOptions(
                   viewportFraction: 1,
-                  onPageChanged: (index, reason) => controller.updatePageIndicator(index),
+                  onPageChanged: (index, reason) =>
+                      controller.updatePageIndicator(index),
                 )),
             const SizedBox(
               height: HkSizes.spaceBtwItems,
@@ -53,7 +55,10 @@ class HkPromoSlider extends StatelessWidget {
                       width: 20,
                       height: 4,
                       margin: const EdgeInsets.only(right: 10),
-                      backgroundColor: (controller.carouselCurrentIndex.value == i) ? HkColors.primary : HkColors.grey,
+                      backgroundColor:
+                          (controller.carouselCurrentIndex.value == i)
+                              ? HkColors.primary
+                              : HkColors.grey,
                     )
                 ],
               ),

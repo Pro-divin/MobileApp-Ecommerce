@@ -26,73 +26,81 @@ class HkProductAttributes extends StatelessWidget {
         children: [
           /// Selected Attribute Pricing & Description
           // Display variation price and stock when some variation is selected
-          if(controller.selectedVariation.value.id.isNotEmpty)
-          HkRoundedContainer(
-            backgroundColor: dark ? HkColors.darkerGrey : HkColors.grey,
-            padding: const EdgeInsets.all(HkSizes.md),
+          if (controller.selectedVariation.value.id.isNotEmpty)
+            HkRoundedContainer(
+              backgroundColor: dark ? HkColors.darkerGrey : HkColors.grey,
+              padding: const EdgeInsets.all(HkSizes.md),
 
-            /// Title, Price and Stock Status
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    const HkSectionHeading(title: 'Variation'),
-                    const SizedBox(
-                      width: HkSizes.spaceBtwItems,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        /// Price Row
-                        Row(
-                          children: [
-                            const HkProductTitleText(
-                              title: 'Price : ',
-                              smallSize: true,
-                            ),
+              /// Title, Price and Stock Status
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      const HkSectionHeading(title: 'Variation'),
+                      const SizedBox(
+                        width: HkSizes.spaceBtwItems,
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          /// Price Row
+                          Row(
+                            children: [
+                              const HkProductTitleText(
+                                title: 'Price : ',
+                                smallSize: true,
+                              ),
 
-                            /// Actual Price
-                            if(controller.selectedVariation.value.salePrice > 0)
-                            Text(
-                              '\$${controller.selectedVariation.value.price.toStringAsFixed(0)}',
-                              style: Theme.of(context).textTheme.titleSmall!.apply(overflow: TextOverflow.ellipsis,decoration: TextDecoration.lineThrough),
-                            ),
-                            const SizedBox(
-                              width: HkSizes.spaceBtwItems,
-                            ),
+                              /// Actual Price
+                              if (controller.selectedVariation.value.salePrice >
+                                  0)
+                                Text(
+                                  '\$${controller.selectedVariation.value.price.toStringAsFixed(0)}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall!
+                                      .apply(
+                                          overflow: TextOverflow.ellipsis,
+                                          decoration:
+                                              TextDecoration.lineThrough),
+                                ),
+                              const SizedBox(
+                                width: HkSizes.spaceBtwItems,
+                              ),
 
-                            /// Sale Price
-                            HkProductPriceText(price: controller.getVariationPrice()),
-                          ],
-                        ),
+                              /// Sale Price
+                              HkProductPriceText(
+                                  price: controller.getVariationPrice()),
+                            ],
+                          ),
 
-                        /// Stock Row
-                        Row(
-                          children: [
-                            const HkProductTitleText(
-                              title: 'Stock : ',
-                              smallSize: true,
-                            ),
-                            Text(
-                              controller.variationStockStatus.value,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            )
-                          ],
-                        )
-                      ],
-                    )
-                  ],
-                ),
+                          /// Stock Row
+                          Row(
+                            children: [
+                              const HkProductTitleText(
+                                title: 'Stock : ',
+                                smallSize: true,
+                              ),
+                              Text(
+                                controller.variationStockStatus.value,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              )
+                            ],
+                          )
+                        ],
+                      )
+                    ],
+                  ),
 
-                /// Variation Description
-                HkProductTitleText(
-                  title: controller.selectedVariation.value.description ?? '',
-                  smallSize: true,
-                  maxLines: 4,
-                )
-              ],
+                  /// Variation Description
+                  HkProductTitleText(
+                    title: controller.selectedVariation.value.description ?? '',
+                    smallSize: true,
+                    maxLines: 4,
+                  )
+                ],
+              ),
             ),
-          ),
           const SizedBox(
             height: HkSizes.spaceBtwItems,
           ),
@@ -112,24 +120,29 @@ class HkProductAttributes extends StatelessWidget {
                     Obx(
                       () => Wrap(
                           spacing: 8,
-                          children: attribute.values!
-                              .map(
-                                (attributeValue) {
-                                  final isSelected = controller.selectedAttributes[attribute.name] == attributeValue; // 'Green' == 'Green'
-                                  final available = controller.getAttributesAvailabilityInVariation(product.productVariations!, attribute.name!)
-                                      .contains(attributeValue);
-                                  return HkChoiceChip(
-                                    text: attributeValue,
-                                    selected: isSelected,
-                                    onSelected: available ? (selected){
-                                      if(available && selected){
-                                        controller.onAttributeSelected(product, attribute.name ?? '', attributeValue);
+                          children: attribute.values!.map((attributeValue) {
+                            final isSelected =
+                                controller.selectedAttributes[attribute.name] ==
+                                    attributeValue; // 'Green' == 'Green'
+                            final available = controller
+                                .getAttributesAvailabilityInVariation(
+                                    product.productVariations!, attribute.name!)
+                                .contains(attributeValue);
+                            return HkChoiceChip(
+                              text: attributeValue,
+                              selected: isSelected,
+                              onSelected: available
+                                  ? (selected) {
+                                      if (available && selected) {
+                                        controller.onAttributeSelected(
+                                            product,
+                                            attribute.name ?? '',
+                                            attributeValue);
                                       }
-                                    } : null,
-                                  );
-                                }
-                              )
-                              .toList()),
+                                    }
+                                  : null,
+                            );
+                          }).toList()),
                     )
                   ],
                 );

@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:shopping_store/utils/constants/sizes.dart';
 
@@ -8,6 +6,5 @@ class HkSpacingStyle {
       top: HkSizes.appBarHeight,
       left: HkSizes.defaultSpace,
       bottom: HkSizes.defaultSpace,
-      right: HkSizes.defaultSpace
-  );
+      right: HkSizes.defaultSpace);
 }

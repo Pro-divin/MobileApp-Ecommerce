@@ -33,7 +33,8 @@ class HkOrdersListItems extends StatelessWidget {
           );
 
           /// Handle Loader, No record or Error Message
-          final widget = HkCloudHelperFunctions.checkMultiRecordState(snapshot: snapshot, nothingFound: emptyWidget);
+          final widget = HkCloudHelperFunctions.checkMultiRecordState(
+              snapshot: snapshot, nothingFound: emptyWidget);
           if (widget != null) return widget;
 
           /// Record Found
@@ -70,11 +71,17 @@ class HkOrdersListItems extends StatelessWidget {
                             children: [
                               Text(
                                 order.orderStatusText,
-                                style: Theme.of(context).textTheme.bodyLarge!.apply(color: HkColors.primary, fontWeightDelta: 1),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge!
+                                    .apply(
+                                        color: HkColors.primary,
+                                        fontWeightDelta: 1),
                               ),
                               Text(
                                 order.formattedOrderDate,
-                                style: Theme.of(context).textTheme.headlineSmall,
+                                style:
+                                    Theme.of(context).textTheme.headlineSmall,
                               )
                             ],
                           ),
@@ -116,13 +123,17 @@ class HkOrdersListItems extends StatelessWidget {
                                       'Order',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context).textTheme.labelMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium,
                                     ),
                                     Text(
                                       order.id,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context).textTheme.titleMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
                                     )
                                   ],
                                 ),
@@ -149,11 +160,15 @@ class HkOrdersListItems extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Shipping Date',
-                                      style: Theme.of(context).textTheme.labelMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium,
                                     ),
                                     Text(
                                       order.formattedDeliveryDate,
-                                      style: Theme.of(context).textTheme.titleMedium,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
                                     )
                                   ],
                                 ),

@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
@@ -11,7 +8,10 @@ import '../../icons/circular_icon.dart';
 
 class HkProductQuantityWithAddRemoveButton extends StatelessWidget {
   const HkProductQuantityWithAddRemoveButton({
-    super.key, required this.quantity, this.add, this.remove,
+    super.key,
+    required this.quantity,
+    this.add,
+    this.remove,
   });
 
   final int quantity;
@@ -24,7 +24,7 @@ class HkProductQuantityWithAddRemoveButton extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         HkCircularIcon(
-          icon:Iconsax.minus,
+          icon: Iconsax.minus,
           height: 32,
           width: 32,
           size: HkSizes.md,
@@ -32,11 +32,18 @@ class HkProductQuantityWithAddRemoveButton extends StatelessWidget {
           backgroundColor: dark ? HkColors.darkerGrey : HkColors.light,
           onPressed: remove,
         ),
-        const SizedBox(width: HkSizes.spaceBtwItems,),
-        Text(quantity.toString(), style: Theme.of(context).textTheme.titleSmall,),
-        const SizedBox(width: HkSizes.spaceBtwItems,),
+        const SizedBox(
+          width: HkSizes.spaceBtwItems,
+        ),
+        Text(
+          quantity.toString(),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(
+          width: HkSizes.spaceBtwItems,
+        ),
         HkCircularIcon(
-          icon:Iconsax.add,
+          icon: Iconsax.add,
           height: 32,
           width: 32,
           size: HkSizes.md,

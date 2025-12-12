@@ -12,7 +12,6 @@ class OnBoardingSkip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final controller = Get.put(OnBoardingController());
 
     return Positioned(
@@ -20,6 +19,8 @@ class OnBoardingSkip extends StatelessWidget {
       right: HkSizes.defaultSpace,
       child: TextButton(
         onPressed: () => controller.skipPage(),
-        child: const Text('Skip'),),);
+        child: const Text('Skip'),
+      ),
+    );
   }
 }

@@ -10,7 +10,8 @@ import '../product_cards/product_card_vertical.dart';
 
 class HkSortableProducts extends StatelessWidget {
   const HkSortableProducts({
-    super.key, required this.products,
+    super.key,
+    required this.products,
   });
 
   final List<ProductModel> products;
@@ -23,23 +24,34 @@ class HkSortableProducts extends StatelessWidget {
       children: [
         /// Dropdown
         DropdownButtonFormField(
-          decoration: const InputDecoration(
-              prefixIcon: Icon(Iconsax.sort)
-          ),
-          value: controller.selectedSortOption.value,
+          decoration: const InputDecoration(prefixIcon: Icon(Iconsax.sort)),
+          initialValue: controller.selectedSortOption.value,
           onChanged: (value) {
             // Sort products based on selected option
             controller.sortProducts(value!);
           },
-          items: ['Name', 'Higher Price', 'Lower Price', 'Sale', 'Newest', 'Popularity']
-              .map((option) => DropdownMenuItem(value: option, child: Text(option)))
+          items: [
+            'Name',
+            'Higher Price',
+            'Lower Price',
+            'Sale',
+            'Newest',
+            'Popularity'
+          ]
+              .map((option) =>
+                  DropdownMenuItem(value: option, child: Text(option)))
               .toList(),
         ),
-        const SizedBox(height: HkSizes.spaceBtwSections,),
+        const SizedBox(
+          height: HkSizes.spaceBtwSections,
+        ),
 
         /// Gridview
-        Obx(() => HkGridLayout(itemCount: controller.products.length, itemBuilder: (context, index) => HkProductCardVertical(product: controller.products[index]),))
-
+        Obx(() => HkGridLayout(
+              itemCount: controller.products.length,
+              itemBuilder: (context, index) =>
+                  HkProductCardVertical(product: controller.products[index]),
+            ))
       ],
     );
   }

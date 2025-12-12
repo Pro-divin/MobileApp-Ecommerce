@@ -19,7 +19,11 @@ class ResetPasswordScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        actions: [IconButton(onPressed: () => Get.back(), icon: const Icon(CupertinoIcons.clear))],
+        actions: [
+          IconButton(
+              onPressed: () => Get.back(),
+              icon: const Icon(CupertinoIcons.clear))
+        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -75,9 +79,9 @@ class ResetPasswordScreen extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: TextButton(
-                  onPressed: () => ForgetPasswordController.instance.resendPasswordResetEmail(email),
-                  child: const Text(HkTexts.resendEmail)
-                ),
+                    onPressed: () => ForgetPasswordController.instance
+                        .resendPasswordResetEmail(email),
+                    child: const Text(HkTexts.resendEmail)),
               ),
             ],
           ),

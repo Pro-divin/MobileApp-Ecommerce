@@ -32,46 +32,103 @@ class ProfileScreen extends StatelessWidget {
                 width: double.infinity,
                 child: Column(
                   children: [
-                    Obx((){
+                    Obx(() {
                       final networkImage = controller.user.value.profilePicture;
-                      final image = networkImage.isNotEmpty ? networkImage : HkImages.user ;
+                      final image = networkImage.isNotEmpty
+                          ? networkImage
+                          : HkImages.user;
                       return controller.imageUploading.value
-                          ? const HkShimmerEffect(width: 80, height: 80, radius: 80,)
-                          : HkCircularImage(image: image, height: 80, width: 80,isNetworkImage: networkImage.isNotEmpty,);
-                    } ),
-                    TextButton(onPressed: () => controller.uploadUserProfilePicture(), child: const Text('Change Profile Picture'))
+                          ? const HkShimmerEffect(
+                              width: 80,
+                              height: 80,
+                              radius: 80,
+                            )
+                          : HkCircularImage(
+                              image: image,
+                              height: 80,
+                              width: 80,
+                              isNetworkImage: networkImage.isNotEmpty,
+                            );
+                    }),
+                    TextButton(
+                        onPressed: () => controller.uploadUserProfilePicture(),
+                        child: const Text('Change Profile Picture'))
                   ],
                 ),
               ),
-              const SizedBox(height: HkSizes.spaceBtwItems/2,),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems / 2,
+              ),
 
               /// Details
               const Divider(),
-              const SizedBox(height: HkSizes.spaceBtwItems,),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems,
+              ),
 
               /// Profile Information
               const HkSectionHeading(title: 'Profile Information'),
-              const SizedBox(height: HkSizes.spaceBtwItems,),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems,
+              ),
 
-              HkProfileMenu(title: 'Name',value: controller.user.value.fullName,onPressed: () => Get.to(() => const ChangeName()),),
-              HkProfileMenu(title: 'Username',value: controller.user.value.username,onPressed: (){},),
+              HkProfileMenu(
+                title: 'Name',
+                value: controller.user.value.fullName,
+                onPressed: () => Get.to(() => const ChangeName()),
+              ),
+              HkProfileMenu(
+                title: 'Username',
+                value: controller.user.value.username,
+                onPressed: () {},
+              ),
 
               /// Personal Information
               const HkSectionHeading(title: 'Personal Information'),
-              const SizedBox(height: HkSizes.spaceBtwItems,),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems,
+              ),
 
-              HkProfileMenu(title: 'User ID',value: controller.user.value.id,onPressed: (){},icon: Iconsax.copy,),
-              HkProfileMenu(title: 'E-mail',value: controller.user.value.email,onPressed: (){},),
-              HkProfileMenu(title: 'Phone Number',value: controller.user.value.phoneNumber,onPressed: (){},),
-              HkProfileMenu(title: 'Gender',value: 'Male',onPressed: (){},),
-              HkProfileMenu(title: 'Date of Birth',value: '22-September, 2003',onPressed: (){},),
+              HkProfileMenu(
+                title: 'User ID',
+                value: controller.user.value.id,
+                onPressed: () {},
+                icon: Iconsax.copy,
+              ),
+              HkProfileMenu(
+                title: 'E-mail',
+                value: controller.user.value.email,
+                onPressed: () {},
+              ),
+              HkProfileMenu(
+                title: 'Phone Number',
+                value: controller.user.value.phoneNumber,
+                onPressed: () {},
+              ),
+              HkProfileMenu(
+                title: 'Gender',
+                value: 'Male',
+                onPressed: () {},
+              ),
+              HkProfileMenu(
+                title: 'Date of Birth',
+                value: '22-September, 2003',
+                onPressed: () {},
+              ),
               const Divider(),
-              const SizedBox(height: HkSizes.spaceBtwItems,),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems,
+              ),
 
               /// Close Account Button
               Center(
-                child: TextButton(onPressed: () => controller.deleteAccountWarningPopup(),
-                child: const Text('Close Account',style: TextStyle(color: Colors.red),),),
+                child: TextButton(
+                  onPressed: () => controller.deleteAccountWarningPopup(),
+                  child: const Text(
+                    'Close Account',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
               )
             ],
           ),
@@ -80,5 +137,3 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
-
-

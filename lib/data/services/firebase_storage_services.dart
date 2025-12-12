@@ -1,36 +1,33 @@
-
-
-
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-class HkFirebaseStorageService extends GetxController{
+class HkFirebaseStorageService extends GetxController {
   static HkFirebaseStorageService get instance => Get.find();
 
   final _firebaseStorage = FirebaseStorage.instance;
 
-
   /// Upload local Assets from IDE
   /// Returns a Uint8List containing image data
-  Future<Uint8List> getImageDataFromAssets(String path) async{
-    try{
+  Future<Uint8List> getImageDataFromAssets(String path) async {
+    try {
       final byteData = await rootBundle.load(path);
-      final imageData = byteData.buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes);
+      final imageData = byteData.buffer
+          .asUint8List(byteData.offsetInBytes, byteData.lengthInBytes);
       return imageData;
-    }catch(e){
+    } catch (e) {
       // Handle Exceptions Gracefully
       throw 'Error loading image data: $e';
     }
   }
 
-
   /// Upload Image using ImageData in Cloud Firebase Storage
   /// Return the download Url of the uploaded image
-  Future<String> uploadImageData(String path, Uint8List image, String name) async{
-    try{
+  Future<String> uploadImageData(
+      String path, Uint8List image, String name) async {
+    try {
       final ref = _firebaseStorage.ref(path).child(name);
 
       await ref.putData(image);
@@ -38,15 +35,15 @@ class HkFirebaseStorageService extends GetxController{
       final url = await ref.getDownloadURL();
 
       return url;
-    }catch(e){
+    } catch (e) {
       // Handle Exception Gracefully
-      if( e is FirebaseException){
+      if (e is FirebaseException) {
         throw 'Firebase Exception: ${e.message}';
-      } else if(e is SocketException){
+      } else if (e is SocketException) {
         throw 'Network Error: ${e.message}';
-      } else if(e is PlatformException){
+      } else if (e is PlatformException) {
         throw 'Platform Exception: ${e.message}';
-      }else{
+      } else {
         throw 'Something went wrong. Please try again';
       }
     }

@@ -7,8 +7,6 @@ import 'package:shopping_store/common/widgets/layouts/grid_layout.dart';
 import 'package:shopping_store/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:shopping_store/common/widgets/shimmer/brands_shimmer.dart';
 import 'package:shopping_store/common/widgets/texts/section_heading.dart';
-import 'package:shopping_store/data/dummy_data.dart';
-import 'package:shopping_store/data/repositories/categories/category_repository.dart';
 import 'package:shopping_store/features/shop/controllers/category_controller.dart';
 import 'package:shopping_store/features/shop/controllers/product/brand_controller.dart';
 import 'package:shopping_store/features/shop/screens/brand/all_brands.dart';
@@ -25,11 +23,10 @@ class StoreScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final dark = HkHelperFunctions.isDarkMode(context);
     final categories = CategoryController.instance.featuredCategories;
     final brandController = Get.put(BrandController());
-    
+
     return DefaultTabController(
       length: categories.length,
       child: Scaffold(
@@ -75,37 +72,47 @@ class StoreScreen extends StatelessWidget {
                             HkSectionHeading(
                               title: 'Featured Brands',
                               showActionButton: true,
-                              onPressed: () => Get.to(() => const AllBrandsScreen()),
+                              onPressed: () =>
+                                  Get.to(() => const AllBrandsScreen()),
                             ),
                             const SizedBox(
                               height: HkSizes.spaceBtwItems / 1.5,
                             ),
 
                             /// Brand GridView
-                            Obx(
-                              (){
-                                if(brandController.isLoading.value) return const HkBrandsShimmer();
+                            Obx(() {
+                              if (brandController.isLoading.value) {
+                                return const HkBrandsShimmer();
+                              }
 
-                                if(brandController.featuredBrands.isEmpty){
-                                  return Center(
-                                    child: Text('No Data Found!', style: Theme.of(context).textTheme.bodyMedium!.apply(color: Colors.white),),
-                                  );
-                                }
-
-                                return HkGridLayout(
-                                  itemCount: brandController.featuredBrands.length,
-                                  mainAxisExtent: 80,
-                                  itemBuilder: (context, index) {
-                                    final brand = brandController.featuredBrands[index];
-                                    return HkBrandCard(
-                                      showBorder: true,
-                                      brand: brand,
-                                      onTap: () => Get.to(() => BrandProducts(brand: brand)),
-                                    );
-                                  },
+                              if (brandController.featuredBrands.isEmpty) {
+                                return Center(
+                                  child: Text(
+                                    'No Data Found!',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium!
+                                        .apply(color: Colors.white),
+                                  ),
                                 );
                               }
-                            ),
+
+                              return HkGridLayout(
+                                itemCount:
+                                    brandController.featuredBrands.length,
+                                mainAxisExtent: 80,
+                                itemBuilder: (context, index) {
+                                  final brand =
+                                      brandController.featuredBrands[index];
+                                  return HkBrandCard(
+                                    showBorder: true,
+                                    brand: brand,
+                                    onTap: () => Get.to(
+                                        () => BrandProducts(brand: brand)),
+                                  );
+                                },
+                              );
+                            }),
                           ],
                         )),
                     bottom: HkTabBar(
@@ -117,7 +124,9 @@ class StoreScreen extends StatelessWidget {
               ];
             },
             body: TabBarView(
-              children: categories.map((category) => HkCategoryTab(category: category)).toList(),
+              children: categories
+                  .map((category) => HkCategoryTab(category: category))
+                  .toList(),
             )),
       ),
     );

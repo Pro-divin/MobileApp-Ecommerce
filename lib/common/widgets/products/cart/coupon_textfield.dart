@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
@@ -19,7 +17,11 @@ class HkCouponCode extends StatelessWidget {
     return HkRoundedContainer(
       showBorder: true,
       backgroundColor: dark ? HkColors.dark : HkColors.light,
-      padding: const EdgeInsets.only(left: HkSizes.md, top: HkSizes.sm, right: HkSizes.sm, bottom: HkSizes.sm),
+      padding: const EdgeInsets.only(
+          left: HkSizes.md,
+          top: HkSizes.sm,
+          right: HkSizes.sm,
+          bottom: HkSizes.sm),
       child: Row(
         children: [
           /// TextField
@@ -31,8 +33,7 @@ class HkCouponCode extends StatelessWidget {
                   disabledBorder: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   errorBorder: InputBorder.none,
-                  border: InputBorder.none
-              ),
+                  border: InputBorder.none),
             ),
           ),
 
@@ -41,11 +42,12 @@ class HkCouponCode extends StatelessWidget {
             width: 80,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                  foregroundColor: dark ? HkColors.white.withOpacity(0.5) : HkColors.dark.withOpacity(0.5),
+                  foregroundColor: dark
+                      ? HkColors.white.withOpacity(0.5)
+                      : HkColors.dark.withOpacity(0.5),
                   backgroundColor: HkColors.grey.withOpacity(0.2),
-                  side: BorderSide(color: HkColors.grey.withOpacity(0.1))
-              ),
-              onPressed: (){},
+                  side: BorderSide(color: HkColors.grey.withOpacity(0.1))),
+              onPressed: () {},
               child: const Text('Apply'),
             ),
           )

@@ -32,8 +32,10 @@ class AddNewAddressScreen extends StatelessWidget {
                 /// Name
                 TextFormField(
                   controller: controller.name,
-                  validator: (value) => HkValidator.validateEmptyText("Name", value),
-                  decoration: const InputDecoration(prefixIcon: Icon(Iconsax.user), labelText: 'Name'),
+                  validator: (value) =>
+                      HkValidator.validateEmptyText("Name", value),
+                  decoration: const InputDecoration(
+                      prefixIcon: Icon(Iconsax.user), labelText: 'Name'),
                 ),
                 const SizedBox(
                   height: HkSizes.spaceBtwInputFields,
@@ -42,8 +44,11 @@ class AddNewAddressScreen extends StatelessWidget {
                 /// Phone
                 TextFormField(
                   controller: controller.phoneNumber,
-                  validator: (value) => HkValidator.validateEmptyText("Phone", value),
-                  decoration: const InputDecoration(prefixIcon: Icon(Iconsax.mobile), labelText: 'Phone Number'),
+                  validator: (value) =>
+                      HkValidator.validateEmptyText("Phone", value),
+                  decoration: const InputDecoration(
+                      prefixIcon: Icon(Iconsax.mobile),
+                      labelText: 'Phone Number'),
                 ),
                 const SizedBox(
                   height: HkSizes.spaceBtwInputFields,
@@ -54,8 +59,11 @@ class AddNewAddressScreen extends StatelessWidget {
                       /// Street
                       child: TextFormField(
                         controller: controller.street,
-                        validator: (value) => HkValidator.validateEmptyText("Street", value),
-                        decoration: const InputDecoration(prefixIcon: Icon(Iconsax.building_31), labelText: 'Street'),
+                        validator: (value) =>
+                            HkValidator.validateEmptyText("Street", value),
+                        decoration: const InputDecoration(
+                            prefixIcon: Icon(Iconsax.building_31),
+                            labelText: 'Street'),
                       ),
                     ),
                     const SizedBox(
@@ -65,8 +73,11 @@ class AddNewAddressScreen extends StatelessWidget {
                       /// Postal Code
                       child: TextFormField(
                         controller: controller.postalCode,
-                        validator: (value) => HkValidator.validateEmptyText("Postal Code", value),
-                        decoration: const InputDecoration(prefixIcon: Icon(Iconsax.code), labelText: 'Postal Code'),
+                        validator: (value) =>
+                            HkValidator.validateEmptyText("Postal Code", value),
+                        decoration: const InputDecoration(
+                            prefixIcon: Icon(Iconsax.code),
+                            labelText: 'Postal Code'),
                       ),
                     ),
                   ],
@@ -77,24 +88,28 @@ class AddNewAddressScreen extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-
                       /// City
                       child: TextFormField(
                         controller: controller.city,
-                        validator: (value) => HkValidator.validateEmptyText("City", value),
-                        decoration: const InputDecoration(prefixIcon: Icon(Iconsax.building), labelText: 'City'),
+                        validator: (value) =>
+                            HkValidator.validateEmptyText("City", value),
+                        decoration: const InputDecoration(
+                            prefixIcon: Icon(Iconsax.building),
+                            labelText: 'City'),
                       ),
                     ),
                     const SizedBox(
                       width: HkSizes.spaceBtwInputFields,
                     ),
                     Expanded(
-
                       /// State
                       child: TextFormField(
                         controller: controller.state,
-                        validator: (value) => HkValidator.validateEmptyText("State", value),
-                        decoration: const InputDecoration(prefixIcon: Icon(Iconsax.activity), labelText: 'State'),
+                        validator: (value) =>
+                            HkValidator.validateEmptyText("State", value),
+                        decoration: const InputDecoration(
+                            prefixIcon: Icon(Iconsax.activity),
+                            labelText: 'State'),
                       ),
                     ),
                   ],
@@ -106,8 +121,10 @@ class AddNewAddressScreen extends StatelessWidget {
                 /// Country
                 TextFormField(
                   controller: controller.country,
-                  validator: (value) => HkValidator.validateEmptyText("Country", value),
-                  decoration: const InputDecoration(prefixIcon: Icon(Iconsax.global), labelText: 'Country'),
+                  validator: (value) =>
+                      HkValidator.validateEmptyText("Country", value),
+                  decoration: const InputDecoration(
+                      prefixIcon: Icon(Iconsax.global), labelText: 'Country'),
                 ),
                 const SizedBox(
                   height: HkSizes.spaceBtwInputFields * 2,
@@ -116,7 +133,9 @@ class AddNewAddressScreen extends StatelessWidget {
                 /// Save Button
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(onPressed: () => controller.addNewAddress(), child: const Text('Save')),
+                  child: ElevatedButton(
+                      onPressed: () => controller.addNewAddress(),
+                      child: const Text('Save')),
                 )
               ],
             ),

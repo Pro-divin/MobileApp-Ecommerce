@@ -1,13 +1,11 @@
-
-
-
 import 'package:flutter/material.dart';
 
 import 'curved_edges.dart';
 
 class HkCurvedEdgesWidget extends StatelessWidget {
   const HkCurvedEdgesWidget({
-    super.key, this.child,
+    super.key,
+    this.child,
   });
 
   final Widget? child;

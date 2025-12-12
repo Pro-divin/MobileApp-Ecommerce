@@ -7,16 +7,18 @@ import '../../constants/sizes.dart';
 class HkOutlinedButtonTheme {
   HkOutlinedButtonTheme._(); //To avoid creating instances
 
-
   /* -- Light Theme -- */
-  static final lightOutlinedButtonTheme  = OutlinedButtonThemeData(
+  static final lightOutlinedButtonTheme = OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       elevation: 0,
       foregroundColor: HkColors.dark,
       side: const BorderSide(color: HkColors.borderPrimary),
-      textStyle: const TextStyle(fontSize: 16, color: HkColors.black, fontWeight: FontWeight.w600),
-      padding: const EdgeInsets.symmetric(vertical: HkSizes.buttonHeight, horizontal: 20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HkSizes.buttonRadius)),
+      textStyle: const TextStyle(
+          fontSize: 16, color: HkColors.black, fontWeight: FontWeight.w600),
+      padding: const EdgeInsets.symmetric(
+          vertical: HkSizes.buttonHeight, horizontal: 20),
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HkSizes.buttonRadius)),
     ),
   );
 
@@ -25,9 +27,12 @@ class HkOutlinedButtonTheme {
     style: OutlinedButton.styleFrom(
       foregroundColor: HkColors.light,
       side: const BorderSide(color: HkColors.borderPrimary),
-      textStyle: const TextStyle(fontSize: 16, color: HkColors.textWhite, fontWeight: FontWeight.w600),
-      padding: const EdgeInsets.symmetric(vertical: HkSizes.buttonHeight, horizontal: 20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HkSizes.buttonRadius)),
+      textStyle: const TextStyle(
+          fontSize: 16, color: HkColors.textWhite, fontWeight: FontWeight.w600),
+      padding: const EdgeInsets.symmetric(
+          vertical: HkSizes.buttonHeight, horizontal: 20),
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HkSizes.buttonRadius)),
     ),
   );
 }

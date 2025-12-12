@@ -11,16 +11,15 @@ class HkCircularContainer extends StatelessWidget {
   final Color backgroundColor;
   final EdgeInsets? margin;
 
-  const HkCircularContainer({
-    super.key,
-    this.width = 400,
-    this.height = 400,
-    this.child,
-    this.backgroundColor = HkColors.white,
-    this.padding,
-    this.radius = 400,
-    this.margin
-  });
+  const HkCircularContainer(
+      {super.key,
+      this.width = 400,
+      this.height = 400,
+      this.child,
+      this.backgroundColor = HkColors.white,
+      this.padding,
+      this.radius = 400,
+      this.margin});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +29,7 @@ class HkCircularContainer extends StatelessWidget {
       padding: padding,
       margin: margin,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius),
-          color: backgroundColor
-      ),
+          borderRadius: BorderRadius.circular(radius), color: backgroundColor),
       child: child,
     );
   }

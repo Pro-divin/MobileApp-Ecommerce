@@ -26,9 +26,14 @@ class HkPaymentTile extends StatelessWidget {
       leading: HkRoundedContainer(
         width: 60,
         height: 40,
-        backgroundColor: HkHelperFunctions.isDarkMode(context) ? HkColors.light : HkColors.white,
+        backgroundColor: HkHelperFunctions.isDarkMode(context)
+            ? HkColors.light
+            : HkColors.white,
         padding: const EdgeInsets.all(HkSizes.sm),
-        child: Image(image: AssetImage(paymentMethod.image),fit: BoxFit.contain,),
+        child: Image(
+          image: AssetImage(paymentMethod.image),
+          fit: BoxFit.contain,
+        ),
       ),
       title: Text(paymentMethod.name),
       trailing: const Icon(Iconsax.arrow_right_34),

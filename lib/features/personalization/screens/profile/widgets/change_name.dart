@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -19,7 +17,10 @@ class ChangeName extends StatelessWidget {
       // Custom Appbar
       appBar: HkAppBar(
         showBackArrow: true,
-        title: Text('Change Name', style: Theme.of(context).textTheme.headlineSmall,),
+        title: Text(
+          'Change Name',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(HkSizes.defaultSpace),
@@ -27,10 +28,13 @@ class ChangeName extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Headings
-            Text('Use real name for easy verification. This name will appear on several pages.',
+            Text(
+              'Use real name for easy verification. This name will appear on several pages.',
               style: Theme.of(context).textTheme.labelMedium,
             ),
-            const SizedBox(height: HkSizes.spaceBtwSections,),
+            const SizedBox(
+              height: HkSizes.spaceBtwSections,
+            ),
 
             /// Text Field and Button
             Form(
@@ -38,26 +42,39 @@ class ChangeName extends StatelessWidget {
               child: Column(
                 children: [
                   TextFormField(
-                   controller: controller.firstName,
-                   validator: (value) => HkValidator.validateEmptyText('First name', value),
+                    controller: controller.firstName,
+                    validator: (value) =>
+                        HkValidator.validateEmptyText('First name', value),
                     expands: false,
-                    decoration: const InputDecoration(labelText: HkTexts.firstName,prefixIcon: Icon(Iconsax.user)),
+                    decoration: const InputDecoration(
+                        labelText: HkTexts.firstName,
+                        prefixIcon: Icon(Iconsax.user)),
                   ),
-                  const SizedBox(height: HkSizes.spaceBtwInputFields,),
+                  const SizedBox(
+                    height: HkSizes.spaceBtwInputFields,
+                  ),
                   TextFormField(
                     controller: controller.lastName,
-                    validator: (value) => HkValidator.validateEmptyText('Last name', value),
+                    validator: (value) =>
+                        HkValidator.validateEmptyText('Last name', value),
                     expands: false,
-                    decoration: const InputDecoration(labelText: HkTexts.lastName, prefixIcon: Icon(Iconsax.user)),
+                    decoration: const InputDecoration(
+                        labelText: HkTexts.lastName,
+                        prefixIcon: Icon(Iconsax.user)),
                   )
                 ],
-              ),),
-            const SizedBox(height: HkSizes.spaceBtwSections,),
+              ),
+            ),
+            const SizedBox(
+              height: HkSizes.spaceBtwSections,
+            ),
 
             /// Save Button
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(onPressed: controller.updateUserName, child: const Text('Save')),
+              child: ElevatedButton(
+                  onPressed: controller.updateUserName,
+                  child: const Text('Save')),
             )
           ],
         ),

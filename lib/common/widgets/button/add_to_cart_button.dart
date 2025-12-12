@@ -32,11 +32,14 @@ class ProductCardAddToCartButton extends StatelessWidget {
         // Else add product to the cart
       },
       child: Obx(() {
-        final productQuantityInCart = cartController.getProductQuantityInCart(product.id);
+        final productQuantityInCart =
+            cartController.getProductQuantityInCart(product.id);
         return Container(
           decoration: BoxDecoration(
             color: productQuantityInCart > 0 ? HkColors.primary : HkColors.dark,
-            borderRadius: const BorderRadius.only(topLeft: Radius.circular(HkSizes.cardRadiusMd), bottomRight: Radius.circular(HkSizes.productImageRadius)),
+            borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(HkSizes.cardRadiusMd),
+                bottomRight: Radius.circular(HkSizes.productImageRadius)),
           ),
           child: SizedBox(
               width: HkSizes.iconLg * 1.2,
@@ -45,7 +48,10 @@ class ProductCardAddToCartButton extends StatelessWidget {
                   child: productQuantityInCart > 0
                       ? Text(
                           productQuantityInCart.toString(),
-                          style: Theme.of(context).textTheme.bodyLarge!.apply(color: HkColors.white),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge!
+                              .apply(color: HkColors.white),
                         )
                       : const Icon(
                           Iconsax.add,

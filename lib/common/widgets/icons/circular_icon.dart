@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:shopping_store/utils/constants/colors.dart';
 import 'package:shopping_store/utils/constants/sizes.dart';
@@ -28,12 +26,20 @@ class HkCircularIcon extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: (backgroundColor != null) ?
-            backgroundColor
-            : dark ? HkColors.dark.withOpacity(0.9) : HkColors.light.withOpacity(0.9),
-        borderRadius: BorderRadius.circular(100)
+          color: (backgroundColor != null)
+              ? backgroundColor
+              : dark
+                  ? HkColors.dark.withOpacity(0.9)
+                  : HkColors.light.withOpacity(0.9),
+          borderRadius: BorderRadius.circular(100)),
+      child: IconButton(
+        onPressed: onPressed,
+        icon: Icon(
+          icon,
+          color: color,
+          size: size,
+        ),
       ),
-      child: IconButton(onPressed: onPressed, icon: Icon(icon, color: color, size: size,),),
     );
   }
 }

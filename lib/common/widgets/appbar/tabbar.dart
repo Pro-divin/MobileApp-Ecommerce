@@ -4,7 +4,7 @@ import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
 import '../../../utils/constants/colors.dart';
 
-class HkTabBar extends StatelessWidget implements PreferredSizeWidget{
+class HkTabBar extends StatelessWidget implements PreferredSizeWidget {
   /// if want to add background color to tabbar so  thats why we use
   /// customm tabbar with preferedSizeWidget
   const HkTabBar({super.key, required this.tabs});
@@ -16,7 +16,7 @@ class HkTabBar extends StatelessWidget implements PreferredSizeWidget{
     return Material(
       color: dark ? HkColors.black : HkColors.white,
       child: TabBar(
-          tabs: tabs,
+        tabs: tabs,
         isScrollable: true,
         labelColor: dark ? HkColors.white : HkColors.primary,
         indicatorColor: HkColors.primary,

@@ -1,14 +1,11 @@
-
-
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shopping_store/common/widgets/products/cart/cart_item.dart';
 import 'package:shopping_store/features/authentication/models/address_model.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
 import '../../../utils/constants/enums.dart';
 import 'cart_item_model.dart';
 
-class OrderModel{
+class OrderModel {
   final String id;
   final String userId;
   final OrderStatus status;
@@ -19,21 +16,22 @@ class OrderModel{
   final DateTime? deliveryDate;
   final List<CartItemModel> items;
 
-  OrderModel({
-    required this.id,
-    this.userId = '',
-    required this.status,
-  required this.items,
-  required this.totalAmount,
-  required this.orderDate,
-    this.paymentMethod = 'Paypal',
-    this.address,
-    this.deliveryDate
-  });
+  OrderModel(
+      {required this.id,
+      this.userId = '',
+      required this.status,
+      required this.items,
+      required this.totalAmount,
+      required this.orderDate,
+      this.paymentMethod = 'Paypal',
+      this.address,
+      this.deliveryDate});
 
-  String get formattedOrderDate => HkHelperFunctions.getFormattedDate(orderDate);
+  String get formattedOrderDate =>
+      HkHelperFunctions.getFormattedDate(orderDate);
 
-  String get formattedDeliveryDate => HkHelperFunctions.getFormattedDate(deliveryDate!) ?? '';
+  String get formattedDeliveryDate =>
+      HkHelperFunctions.getFormattedDate(deliveryDate!) ?? '';
 
   String get orderStatusText => status == OrderStatus.delivered
       ? 'Delivered'
@@ -41,34 +39,46 @@ class OrderModel{
           ? 'Shipment on the way'
           : 'Processing';
 
-  Map<String, dynamic> toJson(){
+  Map<String, dynamic> toJson() {
     return {
       'Id': id,
       'UserId': userId,
-      'Status' : status.toString(), // Enum to string
+      'Status': status.toString(), // Enum to string
       'TotalAmount': totalAmount,
-      'OrderDate' : orderDate,
+      'OrderDate': orderDate,
       'PaymentMethod': paymentMethod,
       'Address': address?.toJson(), // convert address model to map
       'DeliveryDate': deliveryDate,
-      'Items': items.map((item) => item.toJson(),).toList() // convert CartItemModel to map
+      'Items': items
+          .map(
+            (item) => item.toJson(),
+          )
+          .toList() // convert CartItemModel to map
     };
   }
 
-  factory OrderModel.fromSnapshot(DocumentSnapshot snapshot){
+  factory OrderModel.fromSnapshot(DocumentSnapshot snapshot) {
     final data = snapshot.data() as Map<String, dynamic>;
 
     return OrderModel(
-        id: data['Id'] as String,
-        userId: data['UserId'] as String,
-        status: OrderStatus.values.firstWhere((element) => element.toString() == data['Status'],),
-        totalAmount: data['TotalAmount'] as double,
-        orderDate: (data['OrderDate'] as Timestamp).toDate(),
+      id: data['Id'] as String,
+      userId: data['UserId'] as String,
+      status: OrderStatus.values.firstWhere(
+        (element) => element.toString() == data['Status'],
+      ),
+      totalAmount: data['TotalAmount'] as double,
+      orderDate: (data['OrderDate'] as Timestamp).toDate(),
       paymentMethod: data['PaymentMethod'] as String,
       address: AddressModel.fromMap(data['Address'] as Map<String, dynamic>),
-      deliveryDate: data['DeliveryDate'] == null ? null : (data['DeliveryDate'] as Timestamp).toDate(),
-      items: (data['Items'] as List<dynamic>).map((itemData) => CartItemModel.fromJson(itemData as Map<String, dynamic>),).toList(),
+      deliveryDate: data['DeliveryDate'] == null
+          ? null
+          : (data['DeliveryDate'] as Timestamp).toDate(),
+      items: (data['Items'] as List<dynamic>)
+          .map(
+            (itemData) =>
+                CartItemModel.fromJson(itemData as Map<String, dynamic>),
+          )
+          .toList(),
     );
   }
-
 }

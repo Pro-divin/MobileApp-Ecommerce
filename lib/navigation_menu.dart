@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -21,12 +18,15 @@ class NavigationMenu extends StatelessWidget {
     final dark = HkHelperFunctions.isDarkMode(context);
     return Scaffold(
       bottomNavigationBar: Obx(
-        ()=> NavigationBar(
+        () => NavigationBar(
           elevation: 0,
           selectedIndex: controller.selectedIndex.value,
-          onDestinationSelected: (value) => controller.selectedIndex.value = value,
+          onDestinationSelected: (value) =>
+              controller.selectedIndex.value = value,
           backgroundColor: dark ? HkColors.dark : HkColors.light,
-          indicatorColor: dark ? HkColors.light.withOpacity(0.1) : HkColors.dark.withOpacity(0.1),
+          indicatorColor: dark
+              ? HkColors.light.withOpacity(0.1)
+              : HkColors.dark.withOpacity(0.1),
           destinations: const [
             NavigationDestination(icon: Icon(Iconsax.home), label: 'Home'),
             NavigationDestination(icon: Icon(Iconsax.shop), label: 'Store'),
@@ -35,14 +35,12 @@ class NavigationMenu extends StatelessWidget {
           ],
         ),
       ),
-      body: Obx(()=>  controller.screens[controller.selectedIndex.value]),
+      body: Obx(() => controller.screens[controller.selectedIndex.value]),
     );
   }
 }
 
-
-class NavigationController extends GetxController{
-
+class NavigationController extends GetxController {
   final RxInt selectedIndex = 0.obs;
 
   final screens = [

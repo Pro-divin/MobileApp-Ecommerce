@@ -1,17 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:shopping_store/features/shop/controllers/product/images_controller.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
 import '../../../../../common/widgets/appbar/appbar.dart';
 import '../../../../../common/widgets/custom_shapes/curved_edges/curved_edges_widget.dart';
-import '../../../../../common/widgets/icons/circular_icon.dart';
 import '../../../../../common/widgets/images/rounded_image.dart';
 import '../../../../../common/widgets/products/favourite_icon/favourite_icon.dart';
 import '../../../../../utils/constants/colors.dart';
-import '../../../../../utils/constants/image_strings.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../models/product_model.dart';
 
@@ -46,7 +43,8 @@ class HkProductImageSlider extends StatelessWidget {
                         onTap: () => controller.showEnlargeImage(image),
                         child: CachedNetworkImage(
                           imageUrl: image,
-                          progressIndicatorBuilder: (context, url, progress) => CircularProgressIndicator(
+                          progressIndicatorBuilder: (context, url, progress) =>
+                              CircularProgressIndicator(
                             color: HkColors.primary,
                             value: progress.progress,
                           ),
@@ -72,13 +70,18 @@ class HkProductImageSlider extends StatelessWidget {
                   ),
                   itemCount: images.length,
                   itemBuilder: (context, index) => Obx(() {
-                    final imageSelected = controller.selectedProductImage.value == images[index];
+                    final imageSelected =
+                        controller.selectedProductImage.value == images[index];
                     return HkRoundedImage(
                         width: 80,
                         isNetworkImage: true,
-                        onPressed: () => controller.selectedProductImage.value = images[index],
+                        onPressed: () => controller.selectedProductImage.value =
+                            images[index],
                         backgroundColor: dark ? HkColors.dark : HkColors.white,
-                        border: Border.all(color: imageSelected ? HkColors.primary : Colors.transparent),
+                        border: Border.all(
+                            color: imageSelected
+                                ? HkColors.primary
+                                : Colors.transparent),
                         padding: const EdgeInsets.all(HkSizes.sm),
                         imageUrl: images[index]);
                   }),
@@ -90,7 +93,9 @@ class HkProductImageSlider extends StatelessWidget {
             HkAppBar(
               showBackArrow: true,
               actions: [
-                HkFavouriteIcon(productId: product.id,)
+                HkFavouriteIcon(
+                  productId: product.id,
+                )
               ],
             )
           ],

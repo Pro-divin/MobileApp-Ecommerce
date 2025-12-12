@@ -1,14 +1,10 @@
-
-
-
 import 'package:get/get.dart';
-import 'package:shopping_store/data/dummy_data.dart';
 import 'package:shopping_store/data/repositories/banner/banner_repository.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
 import '../models/banner_model.dart';
 
-class BannerController extends GetxController{
+class BannerController extends GetxController {
   static BannerController get instance => Get.find();
 
   /// Variables
@@ -18,10 +14,9 @@ class BannerController extends GetxController{
   final repo = Get.put(BannerRepository());
 
   /// Update Banner Navigational Dots
-  void updatePageIndicator(index){
+  void updatePageIndicator(index) {
     carouselCurrentIndex.value = index;
   }
-
 
   @override
   void onInit() {
@@ -31,8 +26,8 @@ class BannerController extends GetxController{
   }
 
   /// Fetch Banners
-  Future<void> fetchBanners() async{
-    try{
+  Future<void> fetchBanners() async {
+    try {
       // Start Loading
       isLoading.value = true;
 
@@ -41,11 +36,10 @@ class BannerController extends GetxController{
 
       // Assign Banners
       this.banners.assignAll(banners);
-
-    }catch(e){
+    } catch (e) {
       // Show Error SnackBar
       HkHelperFunctions.errorSnackBar(title: 'Oh Snap!', message: e.toString());
-    }finally{
+    } finally {
       // Stop Loading
       isLoading.value = false;
     }

@@ -1,6 +1,4 @@
-
-
-class CartItemModel{
+class CartItemModel {
   String productId;
   String title;
   double price;
@@ -10,24 +8,23 @@ class CartItemModel{
   String? brandName;
   Map<String, dynamic>? selectedVariation;
 
-  CartItemModel({
-    required this.productId,
-    required this.quantity,
-    this.variationId = '',
-    this.image,
-    this.price = 0.0,
-    this.title = '',
-    this.brandName,
-    this.selectedVariation
-  });
+  CartItemModel(
+      {required this.productId,
+      required this.quantity,
+      this.variationId = '',
+      this.image,
+      this.price = 0.0,
+      this.title = '',
+      this.brandName,
+      this.selectedVariation});
 
   /// Empty Cart
   static CartItemModel empty() => CartItemModel(productId: '', quantity: 0);
 
-  Map<String, dynamic> toJson(){
+  Map<String, dynamic> toJson() {
     return {
       'ProductId': productId,
-      'Title' : title,
+      'Title': title,
       'Price': price,
       'Image': image,
       'Quantity': quantity,
@@ -37,16 +34,17 @@ class CartItemModel{
     };
   }
 
-  factory CartItemModel.fromJson(Map<String, dynamic> json){
+  factory CartItemModel.fromJson(Map<String, dynamic> json) {
     return CartItemModel(
-      productId: json['ProductId'],
-      title: json['Title'],
-      price: json['Price'],
-      image: json['Image'],
-      quantity: json['Quantity'],
-      variationId: json['VariationId'],
-      brandName: json['BrandName'],
-      selectedVariation: json['SelectedVariation'] != null ? Map<String, dynamic>.from(json['SelectedVariation']) : null
-    );
+        productId: json['ProductId'],
+        title: json['Title'],
+        price: json['Price'],
+        image: json['Image'],
+        quantity: json['Quantity'],
+        variationId: json['VariationId'],
+        brandName: json['BrandName'],
+        selectedVariation: json['SelectedVariation'] != null
+            ? Map<String, dynamic>.from(json['SelectedVariation'])
+            : null);
   }
 }

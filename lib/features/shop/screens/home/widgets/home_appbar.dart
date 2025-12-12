@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shopping_store/features/personalization/controllers/user_controller.dart';
@@ -20,19 +19,33 @@ class HkHomeAppBar extends StatelessWidget {
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(HkTexts.homeAppbarTitle, style: Theme.of(context).textTheme.labelMedium!.apply(color: HkColors.grey),),
-          Obx((){
-            if(controller.profileLoading.value){
+          Text(
+            HkTexts.homeAppbarTitle,
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium!
+                .apply(color: HkColors.grey),
+          ),
+          Obx(() {
+            if (controller.profileLoading.value) {
               // Display a shimmer loader while user profile is being loaded
               return const HkShimmerEffect(width: 80, height: 15);
-            }else{
-              return Text(controller.user.value.fullName, style: Theme.of(context).textTheme.headlineSmall!.apply(color: HkColors.white),);
+            } else {
+              return Text(
+                controller.user.value.fullName,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall!
+                    .apply(color: HkColors.white),
+              );
             }
           })
         ],
       ),
       actions: const [
-        HkCartCounterIcon(iconColor: HkColors.white,)
+        HkCartCounterIcon(
+          iconColor: HkColors.white,
+        )
       ],
     );
   }

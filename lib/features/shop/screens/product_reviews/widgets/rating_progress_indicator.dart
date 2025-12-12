@@ -1,14 +1,12 @@
-
-
-
-
 import 'package:flutter/material.dart';
 
 import '../../../../../utils/constants/colors.dart';
 
 class HkRatingProgressIndicator extends StatelessWidget {
   const HkRatingProgressIndicator({
-    super.key, required this.text, required this.value,
+    super.key,
+    required this.text,
+    required this.value,
   });
 
   final String text;
@@ -18,7 +16,12 @@ class HkRatingProgressIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(flex: 1,child: Text(text,style: Theme.of(context).textTheme.bodyMedium,)),
+        Expanded(
+            flex: 1,
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium,
+            )),
         Expanded(
           flex: 11,
           child: LinearProgressIndicator(

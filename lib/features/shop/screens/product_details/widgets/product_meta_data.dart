@@ -10,7 +10,6 @@ import 'package:shopping_store/utils/constants/enums.dart';
 import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
 import '../../../../../utils/constants/colors.dart';
-import '../../../../../utils/constants/image_strings.dart';
 import '../../../../../utils/constants/sizes.dart';
 
 class HkProductMetaData extends StatelessWidget {
@@ -21,7 +20,8 @@ class HkProductMetaData extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = ProductController.instance;
-    final salePercentage = controller.calculateSalePercentage(product.price, product.salePrice);
+    final salePercentage =
+        controller.calculateSalePercentage(product.price, product.salePrice);
     final dark = HkHelperFunctions.isDarkMode(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,26 +30,35 @@ class HkProductMetaData extends StatelessWidget {
         Row(
           children: [
             /// Sale Tag
-            if(salePercentage != null)
-            HkRoundedContainer(
-                radius: HkSizes.sm,
-                backgroundColor: HkColors.secondary.withOpacity(0.8),
-                padding: const EdgeInsets.symmetric(horizontal: HkSizes.sm, vertical: HkSizes.xs),
-                child: Text(
-                  '$salePercentage%',
-                  style: Theme.of(context).textTheme.labelLarge!.apply(color: HkColors.black),
-                )),
+            if (salePercentage != null)
+              HkRoundedContainer(
+                  radius: HkSizes.sm,
+                  backgroundColor: HkColors.secondary.withOpacity(0.8),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: HkSizes.sm, vertical: HkSizes.xs),
+                  child: Text(
+                    '$salePercentage%',
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelLarge!
+                        .apply(color: HkColors.black),
+                  )),
             const SizedBox(
               width: HkSizes.spaceBtwItems,
             ),
 
             /// Price
-            if (product.productType == ProductType.single.toString() && product.salePrice > 0)
+            if (product.productType == ProductType.single.toString() &&
+                product.salePrice > 0)
               Text(
                 '\$${product.price.toStringAsFixed(0)}',
-                style: Theme.of(context).textTheme.titleSmall!.apply(decoration: TextDecoration.lineThrough),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleSmall!
+                    .apply(decoration: TextDecoration.lineThrough),
               ),
-            if (product.productType == ProductType.single.toString() && product.salePrice > 0)
+            if (product.productType == ProductType.single.toString() &&
+                product.salePrice > 0)
               const SizedBox(
                 width: HkSizes.spaceBtwItems,
               ),

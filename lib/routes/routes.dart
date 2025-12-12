@@ -1,9 +1,4 @@
-
-
-
-
-class HkRoutes{
-
+class HkRoutes {
   static const home = '/';
   static const store = '/store';
   static const favourites = '/favourites';

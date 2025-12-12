@@ -8,7 +8,6 @@ import 'package:shopping_store/utils/theme/widget_themes/outlined_button_theme.d
 import 'package:shopping_store/utils/theme/widget_themes/text_field_theme.dart';
 import 'package:shopping_store/utils/theme/widget_themes/text_theme.dart';
 
-
 import '../constants/colors.dart';
 
 class HkAppTheme {

@@ -25,19 +25,40 @@ class SuccessScreen extends StatelessWidget {
           child: Column(
             children: [
               /// Image
-              Image(image: AssetImage(image),
-                width: HkHelperFunctions.screenWidth() * 0.6,),
-              const SizedBox(height: HkSizes.spaceBtwSections,),
+              Image(
+                image: AssetImage(image),
+                width: HkHelperFunctions.screenWidth() * 0.6,
+              ),
+              const SizedBox(
+                height: HkSizes.spaceBtwSections,
+              ),
 
               /// Title % Subtitle
-              Text(title, style: Theme.of(context).textTheme.headlineMedium,textAlign: TextAlign.center,),
-              const SizedBox(height: HkSizes.spaceBtwItems,),
-              Text(subtitle, style: Theme.of(context).textTheme.labelMedium,textAlign: TextAlign.center,),
-              const SizedBox(height: HkSizes.spaceBtwSections,),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.headlineMedium,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(
+                height: HkSizes.spaceBtwItems,
+              ),
+              Text(
+                subtitle,
+                style: Theme.of(context).textTheme.labelMedium,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(
+                height: HkSizes.spaceBtwSections,
+              ),
 
               /// Buttons
-              SizedBox(width: double.infinity,child: ElevatedButton(onPressed: onPress,
-              child: const Text(HkTexts.hkContinue),),)
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: onPress,
+                  child: const Text(HkTexts.hkContinue),
+                ),
+              )
             ],
           ),
         ),

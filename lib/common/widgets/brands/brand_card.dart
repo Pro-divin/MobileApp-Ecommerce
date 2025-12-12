@@ -4,7 +4,6 @@ import 'package:shopping_store/utils/helpers/helper_functions.dart';
 import '../../../features/shop/models/brand_model.dart';
 import '../../../utils/constants/colors.dart';
 import '../../../utils/constants/enums.dart';
-import '../../../utils/constants/image_strings.dart';
 import '../../../utils/constants/sizes.dart';
 import '../custom_shapes/containers/rounded_container.dart';
 import '../images/circular_image.dart';
@@ -42,7 +41,9 @@ class HkBrandCard extends StatelessWidget {
                   overlayColor: dark ? HkColors.light : HkColors.dark,
                 ),
               ),
-              const SizedBox(width: HkSizes.spaceBtwItems/2,),
+              const SizedBox(
+                width: HkSizes.spaceBtwItems / 2,
+              ),
 
               /// Text
               Expanded(
@@ -50,7 +51,10 @@ class HkBrandCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    HkBrandTitleWithVerifyIcon(title: brand.name,brandTextSize: TextSizes.large,),
+                    HkBrandTitleWithVerifyIcon(
+                      title: brand.name,
+                      brandTextSize: TextSizes.large,
+                    ),
                     Text(
                       '${brand.productsCount ?? 0} products',
                       style: Theme.of(context).textTheme.labelMedium,
@@ -60,8 +64,7 @@ class HkBrandCard extends StatelessWidget {
                 ),
               )
             ],
-          )
-      ),
+          )),
     );
   }
 }

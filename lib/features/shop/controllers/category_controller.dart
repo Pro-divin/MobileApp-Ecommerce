@@ -1,10 +1,4 @@
-
-
-
-
-
 import 'package:get/get.dart';
-import 'package:shopping_store/data/dummy_data.dart';
 import 'package:shopping_store/data/repositories/categories/category_repository.dart';
 import 'package:shopping_store/data/repositories/product_repository.dart';
 import 'package:shopping_store/features/shop/models/product_model.dart';
@@ -12,9 +6,8 @@ import 'package:shopping_store/utils/helpers/helper_functions.dart';
 
 import '../models/category_model.dart';
 
-class CategoryController extends GetxController{
+class CategoryController extends GetxController {
   static CategoryController get instance => Get.find();
-
 
   /// Variables
   RxList<CategoryModel> allCategories = <CategoryModel>[].obs;
@@ -22,10 +15,8 @@ class CategoryController extends GetxController{
   RxBool isLoading = false.obs;
   final categoryRepository = Get.put(CategoryRepository());
 
-
   @override
   void onInit() {
-
     //categoryRepository.uploadDummyData(HkDummyData.categories);
     fetchCategories();
 
@@ -33,9 +24,8 @@ class CategoryController extends GetxController{
   }
 
   /// Load Category Data
-  Future<void> fetchCategories() async{
-
-    try{
+  Future<void> fetchCategories() async {
+    try {
       // Show Loader while loading categories
       isLoading.value = true;
 
@@ -46,35 +36,38 @@ class CategoryController extends GetxController{
       allCategories.assignAll(categories);
 
       // Filter Featured Categories
-      featuredCategories.assignAll(categories.where((category) => category.isFeatured && category.parentId.isEmpty).take(8).toList());
-
-    }catch(e){
+      featuredCategories.assignAll(categories
+          .where((category) => category.isFeatured && category.parentId.isEmpty)
+          .take(8)
+          .toList());
+    } catch (e) {
       HkHelperFunctions.errorSnackBar(title: 'Oh Snap!', message: e.toString());
-    }finally{
+    } finally {
       // Remove Loader
       isLoading.value = false;
     }
   }
 
   /// Load Selected Category Data
- Future<List<CategoryModel>> getSubCategories(String categoryId) async{
-    try{
-
-      final subCategories = await categoryRepository.getSubCategories(categoryId);
+  Future<List<CategoryModel>> getSubCategories(String categoryId) async {
+    try {
+      final subCategories =
+          await categoryRepository.getSubCategories(categoryId);
       return subCategories;
-
-    }catch(e){
+    } catch (e) {
       HkHelperFunctions.errorSnackBar(title: 'Oh Snap!', message: e.toString());
       return [];
     }
- }
+  }
 
   /// Get Category or Sub_Category Products
-  Future<List<ProductModel>> getCategoryProducts({required String categoryId, int limit = 4}) async{
-    try{
-      final products = await ProductRepository.instance.getProductsForCategory(categoryId: categoryId, limit: limit);
+  Future<List<ProductModel>> getCategoryProducts(
+      {required String categoryId, int limit = 4}) async {
+    try {
+      final products = await ProductRepository.instance
+          .getProductsForCategory(categoryId: categoryId, limit: limit);
       return products;
-    }catch(e){
+    } catch (e) {
       HkHelperFunctions.errorSnackBar(title: 'Oh Snap!', message: e.toString());
       return [];
     }

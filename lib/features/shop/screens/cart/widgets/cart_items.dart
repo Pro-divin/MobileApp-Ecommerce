@@ -51,11 +51,14 @@ class HkCartItems extends StatelessWidget {
                           HkProductQuantityWithAddRemoveButton(
                             quantity: cartItem.quantity,
                             add: () => controller.addOneToCart(cartItem),
-                            remove: () => controller.removeOneFromCart(cartItem),
+                            remove: () =>
+                                controller.removeOneFromCart(cartItem),
                           ),
                         ],
                       ),
-                      HkProductPriceText(price: (cartItem.price * cartItem.quantity).toStringAsFixed(0))
+                      HkProductPriceText(
+                          price: (cartItem.price * cartItem.quantity)
+                              .toStringAsFixed(0))
                     ],
                   )
                 ]

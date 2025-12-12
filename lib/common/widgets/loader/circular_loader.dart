@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:shopping_store/utils/constants/sizes.dart';
 
@@ -11,12 +9,11 @@ class HkCircularLoader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(HkSizes.lg),
-      decoration: const BoxDecoration(
-        color: HkColors.primary,
-        shape: BoxShape.circle
-      ),
-      child: const CircularProgressIndicator(color: HkColors.white,)
-    );
+        padding: const EdgeInsets.all(HkSizes.lg),
+        decoration: const BoxDecoration(
+            color: HkColors.primary, shape: BoxShape.circle),
+        child: const CircularProgressIndicator(
+          color: HkColors.white,
+        ));
   }
 }
